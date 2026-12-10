@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Check as CheckIcon, Link2, Printer, Bookmark } from "lucide-react";
+import { Check as CheckIcon, Link2, Share2, Printer, Bookmark } from "lucide-react";
 import type { YearParams } from "@/lib/types";
 import { projectParams, FORECAST, type Scenario } from "@/lib/forecast";
 import { Button, Card, Notice, Select, StatusBadge } from "../ui/primitives";
@@ -125,8 +125,18 @@ export function ResultHeader({ title, params, summary, status }: { title: string
         <StatusBadge status={status ?? params.status} />
       </div>
       <div className="no-print flex gap-1.5">
-        <Button variant="outline" size="sm" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); flash("link"); } catch {} }} title="Bu hesaplamanın bağlantısını kopyala">
-          {copied === "link" ? <CheckIcon className="h-3.5 w-3.5 text-accent" /> : <Link2 className="h-3.5 w-3.5" />} Paylaş
+        <Button variant="outline" size="sm" onClick={async () => {
+          const url = window.location.href;
+          const shareData = { title: `${title} · Güncel Vergiler`, text: `${title} sonucunu Güncel Vergiler'de ücretsiz hesapladım 👇`, url };
+          try {
+            if (typeof navigator !== "undefined" && navigator.share) { await navigator.share(shareData); return; }
+            await navigator.clipboard.writeText(url); flash("link");
+          } catch (e) {
+            // Kullanıcı paylaşımı iptal ettiyse (AbortError) sessiz geç; değilse bağlantıyı kopyala
+            if ((e as Error)?.name !== "AbortError") { try { await navigator.clipboard.writeText(url); flash("link"); } catch {} }
+          }
+        }} title="Paylaş veya bağlantıyı kopyala">
+          {copied === "link" ? <CheckIcon className="h-3.5 w-3.5 text-accent" /> : <Share2 className="h-3.5 w-3.5" />} Paylaş
         </Button>
         {!isPreview() && (
           <Button variant="outline" size="sm" onClick={() => window.print()} title="Yazdır veya PDF olarak kaydet">
@@ -143,7 +153,7 @@ export function ResultHeader({ title, params, summary, status }: { title: string
 
 export function CalcLayout({ form, result, className }: { form: React.ReactNode; result: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]", className)}>
+    <div className={cn("calc-layout grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]", className)}>
       <Card className="h-fit p-5 sm:p-6 lg:sticky lg:top-20">
         <div className="space-y-5">{form}</div>
       </Card>

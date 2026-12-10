@@ -36,21 +36,33 @@ export function CalculatorPageView({ meta, params }: { meta: CalculatorMeta; par
           ],
         }}
       />
-      <PageHeader
-        crumbs={[{ href: "/vergi-hesaplama", label: "Hesaplama araçları" }, { href: `/${meta.slug}`, label: meta.name }]}
-        title={meta.seoTitle.split(" – ")[0]}
-        lead={meta.seoDescription}
-      >
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Badge tone="green">Ücretsiz · üyelik gerektirmez</Badge>
-          {meta.status === "beta" && <Badge tone="amber">Beta — bazı veriler doğrulama bekliyor</Badge>}
-          <Badge>Son kontrol: 10 Aralık 2026</Badge>
-        </div>
-      </PageHeader>
+      <div className="print-hide">
+        <PageHeader
+          crumbs={[{ href: "/vergi-hesaplama", label: "Hesaplama araçları" }, { href: `/${meta.slug}`, label: meta.name }]}
+          title={meta.seoTitle.split(" – ")[0]}
+          lead={meta.seoDescription}
+        >
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Badge tone="green">Ücretsiz · üyelik gerektirmez</Badge>
+            {meta.status === "beta" && <Badge tone="amber">Beta — bazı veriler doğrulama bekliyor</Badge>}
+            <Badge>Son kontrol: 10 Aralık 2026</Badge>
+          </div>
+        </PageHeader>
+      </div>
       <div className="container py-8">
+        {/* Yalnız PDF/baskıda görünen üst başlık */}
+        <div className="print-only" style={{ marginBottom: 8, borderBottom: "1px solid #ddd", paddingBottom: 6 }}>
+          <div style={{ fontSize: 15, fontWeight: 700 }}>{meta.name}</div>
+          <div style={{ fontSize: 10, color: "#555" }}>Güncel Vergiler · guncelvergiler.com</div>
+        </div>
         <div id="arac"><CalculatorWidget slug={meta.slug} params={params} /></div>
-        <AdSlot name="icerik" className="mt-10" />
-        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        {/* Yalnız PDF/baskıda görünen marka ve yasal not */}
+        <div className="print-only" style={{ marginTop: 10, borderTop: "1px solid #ddd", paddingTop: 6, fontSize: 9, color: "#444" }}>
+          <div style={{ fontWeight: 600, color: "#111" }}>guncelvergiler.com — ücretsiz vergi ve harç hesaplama araçları</div>
+          <div style={{ marginTop: 2 }}>Bu hesaplama bilgilendirme amaçlıdır; resmî vergi tahakkuku yerine geçmez. Kesin işlem için Gelir İdaresi Başkanlığı'na veya bir mali müşavire danışın.</div>
+        </div>
+        <AdSlot name="icerik" className="mt-10 print-hide" />
+        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] print-hide">
           <article>
             <Prose html={meta.body} />
             {meta.faq.length > 0 && (

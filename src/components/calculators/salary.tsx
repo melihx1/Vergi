@@ -96,7 +96,7 @@ export function SalaryCalculator({ params, employerFocus }: CalcProps & { employ
               </div>
             </div>
 
-            <div>
+            <div className="print-hide">
               <h3 className="mb-1 text-sm font-semibold">Yıl boyunca net ücret</h3>
               <p className="mb-3 text-xs text-muted-foreground">Kümülatif matrah vergi dilimlerini aştıkça net ücret düşer.</p>
               <div className="h-56 w-full">
@@ -156,7 +156,7 @@ export function SalaryCalculator({ params, employerFocus }: CalcProps & { employ
             )}
 
             {cmp && (
-              <div className="rounded-md border bg-muted/30 p-4">
+              <div className="rounded-md border bg-muted/30 p-4 print-hide">
                 <h3 className="text-sm font-semibold">{p.year} – {cmp.year} karşılaştırması (aynı brüt ücret)</h3>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
                   <Stat label={`${p.year} yıllık net`} value={fmtTL0(r.totals.net)} />

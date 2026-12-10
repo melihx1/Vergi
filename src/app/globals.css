@@ -68,9 +68,20 @@
 }
 
 @media print {
-  header, footer, nav, .no-print { display: none !important; }
-  body { background: #fff; color: #000; }
-  .card { box-shadow: none; border-color: #ccc; }
+  @page { size: A4 portrait; margin: 9mm; }
+  header, footer, nav, .no-print, .print-hide { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11px; }
+  main, .container { padding: 0 !important; margin: 0 !important; }
+  .card { box-shadow: none !important; border-color: #ccc; padding: 6px !important; break-inside: avoid; }
+  /* Baskıda sonuç bölümleri arası boşlukları sıkılaştır */
+  #arac .space-y-5 > * + *, #arac .space-y-4 > * + *, #arac .space-y-3 > * + * { margin-top: 6px !important; }
+  #arac .py-2 { padding-top: 2px !important; padding-bottom: 2px !important; }
+  #arac .p-4 { padding: 7px !important; }
   .print-only { display: block !important; }
+  /* Hesaplama alanını tek A4'e sığdır: form ve sonuç yan yana, sıkı */
+  .calc-layout { grid-template-columns: 5fr 7fr !important; gap: 10px !important; align-items: start; }
+  #arac { break-inside: avoid; }
+  /* Grafikler baskıda gereksiz yer kaplar; gizle */
+  .recharts-responsive-container, .recharts-wrapper { display: none !important; }
 }
 .print-only { display: none; }

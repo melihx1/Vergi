@@ -1,0 +1,54 @@
+export interface NewsSource { title: string; url: string; date?: string }
+export interface NewsArticle {
+  slug: string;
+  title: string;
+  summary: string;
+  category: string;
+  publishedAt: string;
+  updatedAt?: string;
+  author: string;
+  origin: "manual" | "scheduled-task";
+  status: "published" | "review" | "draft";
+  tags: string[];
+  bodyHtml: string;
+  sources: NewsSource[];
+}
+
+export const NEWS_CATEGORIES = [
+  "Türkiye ekonomisi", "Vergi düzenlemeleri", "Enflasyon", "Merkez Bankası", "Faiz kararları", "Döviz piyasaları",
+  "Borsa İstanbul", "Ekonomik büyüme", "Kamu maliyesi", "Vergi ve harç değişiklikleri", "Asgari ücret ve çalışan hakları", "Şirketler ve finans",
+];
+
+/** Haber metnine konuya uygun iç bağlantılar önerir (otomatik iç linkleme kuralları). */
+export const INTERNAL_LINK_RULES: { pattern: RegExp; href: string; anchor: string }[] = [
+  { pattern: /\bMTV\b|motorlu taşıtlar vergisi/i, href: "/mtv-hesaplama", anchor: "MTV hesaplama" },
+  { pattern: /gelir vergisi|vergi dilim/i, href: "/gelir-vergisi-hesaplama", anchor: "gelir vergisi hesaplama" },
+  { pattern: /asgari ücret|maaş|bordro/i, href: "/maas-hesaplama", anchor: "maaş hesaplama" },
+  { pattern: /pasaport/i, href: "/pasaport-harci-hesaplama", anchor: "pasaport harcı" },
+  { pattern: /ehliyet|sürücü belgesi/i, href: "/ehliyet-harci-hesaplama", anchor: "ehliyet harcı" },
+  { pattern: /IMEI|telefon kayıt/i, href: "/telefon-imei-kayit-harci", anchor: "IMEI kayıt harcı" },
+  { pattern: /\bKDV\b|katma değer/i, href: "/kdv-hesaplama", anchor: "KDV hesaplama" },
+  { pattern: /emlak vergisi/i, href: "/emlak-vergisi-hesaplama", anchor: "emlak vergisi hesaplama" },
+  { pattern: /tapu/i, href: "/tapu-harci-hesaplama", anchor: "tapu harcı hesaplama" },
+  { pattern: /kira geliri|kira istisna/i, href: "/kira-geliri-vergisi-hesaplama", anchor: "kira geliri vergisi" },
+  { pattern: /kurumlar vergisi/i, href: "/kurumlar-vergisi-hesaplama", anchor: "kurumlar vergisi hesaplama" },
+  { pattern: /yeniden değerleme|2027.*(zam|artış)/i, href: "/2027-vergi-artislari", anchor: "2027 vergi artışları" },
+  { pattern: /enflasyon|TÜFE|ÜFE/i, href: "/2027-vergi-artislari", anchor: "2027 tahmin merkezi" },
+];
+
+export function suggestInternalLinks(text: string, max = 5) {
+  const seen = new Set<string>();
+  const out: { href: string; anchor: string }[] = [];
+  for (const r of INTERNAL_LINK_RULES) {
+    if (r.pattern.test(text) && !seen.has(r.href)) {
+      seen.add(r.href);
+      out.push({ href: r.href, anchor: r.anchor });
+    }
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+export function countInternalLinks(html: string) {
+  return (html.match(/href="\/(?!\/)/g) ?? []).length;
+}

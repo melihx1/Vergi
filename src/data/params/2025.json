@@ -1,0 +1,300 @@
+{
+  "year": 2025,
+  "status": "kesin",
+  "revaluationRate": {
+    "value": 0.4393,
+    "status": "kesin",
+    "source": {
+      "title": "VUK Genel Tebliği (Sıra No: 575)",
+      "date": "2024-11-23"
+    }
+  },
+  "feeIncreaseRate": {
+    "value": 0.4393,
+    "status": "dogrulama-bekliyor"
+  },
+  "incomeTax": {
+    "value": {
+      "wage": [
+        {
+          "upTo": 158000,
+          "rate": 0.15
+        },
+        {
+          "upTo": 330000,
+          "rate": 0.2
+        },
+        {
+          "upTo": 1200000,
+          "rate": 0.27
+        },
+        {
+          "upTo": 4300000,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.4
+        }
+      ],
+      "nonWage": [
+        {
+          "upTo": 158000,
+          "rate": 0.15
+        },
+        {
+          "upTo": 330000,
+          "rate": 0.2
+        },
+        {
+          "upTo": 800000,
+          "rate": 0.27
+        },
+        {
+          "upTo": 4300000,
+          "rate": 0.35
+        },
+        {
+          "upTo": null,
+          "rate": 0.4
+        }
+      ]
+    },
+    "status": "kesin",
+    "source": {
+      "title": "GVGT Seri No: 328",
+      "date": "2024-12-31"
+    }
+  },
+  "payroll": {
+    "value": {
+      "minWageGross": 26005.5,
+      "minWageNet": 22104.67,
+      "sgkEmployee": 0.14,
+      "unemploymentEmployee": 0.01,
+      "sgkEmployer": 0.2075,
+      "sgkEmployerDiscount": 0.05,
+      "sgkEmployerDiscountManufacturing": 0.05,
+      "unemploymentEmployer": 0.02,
+      "sgkCeilingMonthly": 195041.25,
+      "sgkFloorMonthly": 26005.5,
+      "stampRate": 0.00759,
+      "mealExemptionDaily": 240
+    },
+    "status": "kesin"
+  },
+  "rent": {
+    "value": {
+      "residentialExemption": 47000,
+      "lumpSumExpenseRate": 0.15,
+      "withholdingRate": 0.2
+    },
+    "status": "kesin"
+  },
+  "capitalGains": {
+    "value": {
+      "exemption": 120000,
+      "indexThreshold": 0.1
+    },
+    "status": "kesin"
+  },
+  "inheritance": {
+    "value": {
+      "brackets": [
+        {
+          "upTo": 2400000,
+          "inheritanceRate": 0.01,
+          "giftRate": 0.1
+        },
+        {
+          "upTo": 8100000,
+          "inheritanceRate": 0.03,
+          "giftRate": 0.15
+        },
+        {
+          "upTo": 20100000,
+          "inheritanceRate": 0.05,
+          "giftRate": 0.2
+        },
+        {
+          "upTo": 44100000,
+          "inheritanceRate": 0.07,
+          "giftRate": 0.25
+        },
+        {
+          "upTo": null,
+          "inheritanceRate": 0.1,
+          "giftRate": 0.3
+        }
+      ],
+      "exemptionDescendantSpouse": 2907136,
+      "exemptionSpouseNoChild": 5817845,
+      "exemptionGift": 66837
+    },
+    "status": "dogrulama-bekliyor",
+    "source": {
+      "title": "7338 sayılı Veraset ve İntikal Vergisi Kanunu md. 4, 16",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7338&MevzuatTur=1&MevzuatTertip=3"
+    },
+    "note": "VİVK Genel Tebliği Seri No: 56 tutarları; resmî metinle karşılaştırılmalı."
+  },
+  "oiv": {
+    "value": {
+      "rate": 0.1
+    },
+    "status": "dogrulama-bekliyor"
+  },
+  "passport": {
+    "value": [
+      {
+        "months": 12,
+        "label": "1 yıl",
+        "amount": 3449
+      },
+      {
+        "months": 36,
+        "label": "3 yıl",
+        "amount": 8000
+      },
+      {
+        "months": null,
+        "label": "3 yıldan uzun",
+        "amount": 11274
+      }
+    ],
+    "status": "dogrulama-bekliyor",
+    "source": {
+      "title": "492 sayılı Harçlar Kanunu (4) sayılı tarife",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=4"
+    },
+    "note": "Defter (pasaport bedeli) ayrıca tahsil edilir."
+  },
+  "license": {
+    "value": [
+      {
+        "cls": "A",
+        "label": "A1, A2, A sınıfı",
+        "amount": 1883
+      },
+      {
+        "cls": "B",
+        "label": "B sınıfı",
+        "amount": 5678.5
+      }
+    ],
+    "status": "dogrulama-bekliyor",
+    "source": {
+      "title": "492 sayılı Harçlar Kanunu (4) sayılı tarife",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=4"
+    }
+  },
+  "imei": {
+    "value": 45614,
+    "status": "dogrulama-bekliyor",
+    "source": {
+      "title": "492 sayılı Harçlar Kanunu (4) sayılı tarife",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=4"
+    }
+  },
+  "exitFee": {
+    "value": 1000,
+    "status": "dogrulama-bekliyor"
+  },
+  "mtv": {
+    "status": "eksik",
+    "cars": [],
+    "electricFactor": 0.25,
+    "note": "Bu yıl için MTV tarifesi veri setine henüz girilmedi."
+  },
+  "vat": {
+    "value": {
+      "rates": [
+        0.01,
+        0.1,
+        0.2
+      ],
+      "general": 0.2
+    },
+    "status": "kesin",
+    "source": {
+      "title": "3065 sayılı KDV Kanunu ve 7.7.2023 tarihli Cumhurbaşkanı Kararı",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5"
+    }
+  },
+  "corporate": {
+    "value": {
+      "standard": 0.25,
+      "financial": 0.3,
+      "minimumRate": 0.1
+    },
+    "status": "kesin",
+    "source": {
+      "title": "5520 sayılı Kurumlar Vergisi Kanunu md. 32, 32/C",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "note": "Yurt içi asgari kurumlar vergisi (%10) 7524 sayılı Kanun ile 2025 hesap döneminden itibaren uygulanır."
+  },
+  "deed": {
+    "value": {
+      "buyerRate": 0.02,
+      "sellerRate": 0.02
+    },
+    "status": "kesin",
+    "source": {
+      "title": "492 sayılı Harçlar Kanunu (4) sayılı tarife",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&MevzuatTur=1&MevzuatTertip=4"
+    },
+    "note": "Döner sermaye bedeli ayrıca tahsil edilir ve bu hesaplamaya dahil değildir."
+  },
+  "property": {
+    "value": {
+      "rates": {
+        "konut": {
+          "normal": 0.001,
+          "metropolitan": 0.002
+        },
+        "isyeri": {
+          "normal": 0.002,
+          "metropolitan": 0.004
+        },
+        "arsa": {
+          "normal": 0.003,
+          "metropolitan": 0.006
+        },
+        "arazi": {
+          "normal": 0.001,
+          "metropolitan": 0.002
+        }
+      }
+    },
+    "status": "kesin",
+    "source": {
+      "title": "1319 sayılı Emlak Vergisi Kanunu md. 8, 18",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1319&MevzuatTur=1&MevzuatTertip=4"
+    }
+  },
+  "stamp": {
+    "value": {
+      "contractRate": 0.00948,
+      "leaseRate": 0.00189,
+      "payrollRate": 0.00759,
+      "receiptRate": 0.00759,
+      "maxPerDocument": null
+    },
+    "status": "kesin",
+    "source": {
+      "title": "488 sayılı Damga Vergisi Kanunu (1) sayılı tablo",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&MevzuatTur=1&MevzuatTertip=4"
+    },
+    "note": "Belge başına azami damga vergisi tutarı veri setine henüz girilmedi."
+  },
+  "freelance": {
+    "value": {
+      "withholdingRate": 0.2
+    },
+    "status": "kesin",
+    "source": {
+      "title": "193 sayılı GVK md. 94/2-b"
+    }
+  }
+}

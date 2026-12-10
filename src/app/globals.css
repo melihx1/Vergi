@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 222 58% 12%;
+    --surface: 0 0% 100%;
+    --muted: 220 27% 95%;
+    --muted-foreground: 220 14% 40%;
+    --border: 220 22% 89%;
+    --input: 220 22% 85%;
+    --ring: 152 62% 38%;
+    --primary: 222 62% 15%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 152 62% 36%;
+    --accent-foreground: 0 0% 100%;
+    --warn: 36 92% 44%;
+  }
+  .dark {
+    --background: 224 50% 6%;
+    --foreground: 220 30% 94%;
+    --surface: 224 44% 9%;
+    --muted: 224 36% 13%;
+    --muted-foreground: 220 15% 66%;
+    --border: 224 30% 18%;
+    --input: 224 28% 24%;
+    --ring: 152 55% 48%;
+    --primary: 220 30% 94%;
+    --primary-foreground: 224 50% 8%;
+    --accent: 152 55% 45%;
+    --accent-foreground: 224 50% 6%;
+    --warn: 38 90% 56%;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "tnum" 0;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+  ::selection { background: hsl(var(--accent) / .25); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .card { @apply rounded-lg border bg-surface shadow-card; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.14em] text-accent; }
+  .h-display { @apply text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.6rem] lg:leading-[1.05]; }
+  .h-section { @apply text-2xl font-semibold tracking-tight sm:text-3xl; }
+  .prose-tr { @apply max-w-none text-[15px] leading-7 text-foreground/90; }
+  .prose-tr h2 { @apply mt-10 mb-3 text-xl font-semibold tracking-tight text-foreground; }
+  .prose-tr h3 { @apply mt-6 mb-2 text-lg font-semibold text-foreground; }
+  .prose-tr p { @apply my-3; }
+  .prose-tr ul { @apply my-3 list-disc space-y-1 pl-5; }
+  .prose-tr ol { @apply my-3 list-decimal space-y-1 pl-5; }
+  .prose-tr a { @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent; }
+  .prose-tr strong { @apply font-semibold text-foreground; }
+  .prose-tr table { @apply my-4 w-full text-sm; }
+  .prose-tr th { @apply border-b py-2 text-left font-medium text-muted-foreground; }
+  .prose-tr td { @apply border-b py-2; }
+  .grid-bg {
+    background-image: linear-gradient(to right, hsl(var(--border) / .6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / .6) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card { box-shadow: none; border-color: #ccc; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }

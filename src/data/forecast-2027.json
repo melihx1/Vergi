@@ -1,0 +1,55 @@
+{
+  "targetYear": 2027,
+  "baseYear": 2026,
+  "calculatedAt": "2026-12-10",
+  "revaluationRate": {
+    "value": 0.2783,
+    "status": "kesin",
+    "source": { "title": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599), Resmî Gazete 24.11.2026 / 33440", "url": "https://www.resmigazete.gov.tr/", "date": "2026-11-24" }
+  },
+  "scenarios": {
+    "dusuk": {
+      "label": "Düşük artış",
+      "description": "Cumhurbaşkanı'nın, 2026'da olduğu gibi harç ve MTV artışını yeniden değerleme oranının altında belirlemesi; gelir vergisi dilimlerinin aşağı yuvarlanması."
+    },
+    "orta": {
+      "label": "Orta artış",
+      "description": "Gelir vergisi dilimlerinin yeniden değerleme oranına yakın, yuvarlanarak artırılması; harçlarda kısmi indirim."
+    },
+    "yuksek": {
+      "label": "Yüksek artış",
+      "description": "Tüm parasal tutarların yeniden değerleme oranının tamamı (%27,83) kadar artırılması."
+    }
+  },
+  "groups": [
+    {
+      "id": "harc",
+      "label": "Harçlar, maktu damga vergisi ve MTV",
+      "rates": { "dusuk": 0.2060, "orta": 0.2400, "yuksek": 0.2783 },
+      "confidence": "orta",
+      "basis": "VUK mük. md. 298 ve 492 s. Harçlar Kanunu md. 138 uyarınca tutarlar yeniden değerleme oranında artar; Cumhurbaşkanı oranı düşürebilir. 2026'da %25,49 yerine %18,95 (oranın ~%74'ü) uygulanmıştı."
+    },
+    {
+      "id": "gelir-vergisi",
+      "label": "Gelir vergisi tarife dilimleri ve istisnalar",
+      "rates": { "dusuk": 0.20, "orta": 0.25, "yuksek": 0.2783 },
+      "confidence": "orta",
+      "basis": "GVK md. 123 uyarınca tarife tutarları yeniden değerleme oranında artırılır ve yuvarlanır. 2026'da birinci dilim %20,3 (158.000 → 190.000 TL) artmıştı."
+    },
+    {
+      "id": "emlak",
+      "label": "Emlak vergisi değerleri",
+      "rates": { "dusuk": 0.13915, "orta": 0.13915, "yuksek": 0.2783 },
+      "confidence": "dusuk",
+      "basis": "1319 s. Kanun md. 29 uyarınca genel beyan dönemi dışındaki yıllarda vergi değerleri yeniden değerleme oranının yarısı kadar artar. Yüksek senaryo, oranın tamamının uygulanmasını varsayar."
+    },
+    {
+      "id": "asgari-ucret",
+      "label": "Asgari ücret (bordro hesapları için varsayım)",
+      "rates": { "dusuk": 0.20, "orta": 0.25, "yuksek": 0.30 },
+      "confidence": "dusuk",
+      "basis": "Asgari Ücret Tespit Komisyonu 2027 görüşmelerine 9 Aralık 2026'da başladı; karar henüz açıklanmadı. Senaryolar yalnızca hesaplama varsayımıdır."
+    }
+  ],
+  "archive": []
+}

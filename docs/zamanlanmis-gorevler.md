@@ -4,8 +4,8 @@ Sitede cron, kuyruk veya arka plan işçisi **yoktur**. Haberler, Claude Code'un
 
 | Görev | Çalışma (TSİ) | Haberin yayın saati |
 |---|---|---|
-| Mizan – sabah ekonomi bülteni | 08:41 | 09:00 |
-| Mizan – akşam ekonomi bülteni | 17:41 | 18:00 |
+| Güncel Vergiler – sabah ekonomi bülteni | 08:41 | 09:00 |
+| Güncel Vergiler – akşam ekonomi bülteni | 17:41 | 18:00 |
 
 Görevler, yoğun “tam saat” başlangıçlarındaki gecikmeyi önlemek için 19 dakika erken başlar; haberin yayın zamanı (`publishAt` / `publishedAt`) 09:00 ve 18:00 olarak ayarlanır, site bu saatten önce haberi göstermez.
 

@@ -1,4 +1,4 @@
-// Mizan – Vergi ve Ekonomi Platformu veritabanı şeması (PostgreSQL)
+// Güncel Vergiler – Vergi ve Ekonomi Platformu veritabanı şeması (PostgreSQL)
 generator client {
   provider = "prisma-client-js"
 }

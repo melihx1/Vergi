@@ -1,7 +1,7 @@
 export const SITE = {
-  name: "Mizan",
+  name: "Güncel Vergiler",
   tagline: "Vergi ve Ekonomi Platformu",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ornek-vergi-platformu.com.tr",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://guncelvergiler.com",
   description:
     "Türkiye'nin vergi ve ekonomi platformu: maaş, gelir vergisi, MTV, KDV, emlak vergisi ve harç hesaplama araçları; güncel vergi oranları, 2027 tahminleri ve günlük ekonomi haberleri.",
   locale: "tr_TR",

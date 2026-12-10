@@ -47,7 +47,7 @@ export async function POST(req: Request) {
     const dup = await db().article.findFirst({ where: { title: input.title, createdAt: { gte: new Date(Date.now() - 36 * 3600 * 1000) } } });
     if (dup) return NextResponse.json({ error: "Bu başlıkla son 36 saatte haber oluşturulmuş", slug: dup.slug }, { status: 409 });
     const a = await db().article.create({
-      data: { slug, title: input.title, summary: input.summary, category: input.category, bodyHtml, tags: input.tags, sources: input.sources, origin: input.origin, author: input.origin === "scheduled-task" ? "Mizan Ekonomi Masası" : "Editör", status, publishedAt: publishAt },
+      data: { slug, title: input.title, summary: input.summary, category: input.category, bodyHtml, tags: input.tags, sources: input.sources, origin: input.origin, author: input.origin === "scheduled-task" ? "Güncel Vergiler Ekonomi Masası" : "Editör", status, publishedAt: publishAt },
     });
     if (status === "published") {
       revalidatePath("/");

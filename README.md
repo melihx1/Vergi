@@ -1,4 +1,4 @@
-# Mizan · Türkiye Vergi ve Ekonomi Platformu
+# Güncel Vergiler · Türkiye Vergi ve Ekonomi Platformu
 
 Türkçe vergi hesaplama araçları, güncel oranlar, 2027 tahmin merkezi, yıl karşılaştırmaları, vergi takvimi ve ekonomi haberleri sunan Next.js uygulaması.
 

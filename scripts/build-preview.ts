@@ -28,7 +28,7 @@ execSync(`npx tailwindcss -c tailwind.config.ts -i src/app/globals.css -o ${out}
   const js = r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
   const css = fs.readFileSync(`${out}/app.css`, "utf8");
   const themeJs = `(function(){var d=document.documentElement;function a(){var t=d.getAttribute("data-theme"),s=null;try{s=localStorage.getItem("tema")}catch(e){}var dark=t?t==="dark":s?s==="koyu":matchMedia("(prefers-color-scheme: dark)").matches;d.classList.toggle("dark",dark)}a();new MutationObserver(a).observe(d,{attributes:true,attributeFilter:["data-theme"]});})();`;
-  const html = `<title>Mizan Vergi Platformu</title>
+  const html = `<title>Güncel Vergiler – Vergi Platformu</title>
 <meta name="claude:search" content="Türkiye vergi ve ekonomi platformunun çalışan önizlemesi. Maaş, gelir vergisi, MTV, KDV, emlak vergisi, kira, tapu ve harç hesaplayıcıları, güncel vergi oranları, 2027 tahminleri, vergi takvimi ve ekonomi haberleri içerir. Lacivert-beyaz fintech tasarımlı, açık ve koyu temalı çok sayfalı bir site.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Türkiye vergi hesaplama ve ekonomi platformu önizlemesi">
@@ -41,7 +41,7 @@ execSync(`npx tailwindcss -c tailwind.config.ts -i src/app/globals.css -o ${out}
 html,body{overflow-x:clip}
 ${css}
 </style>
-<div id="app"><div style="padding:48px 16px;font:15px Inter,system-ui,sans-serif;color:#555">Mizan yükleniyor…</div></div>
+<div id="app"><div style="padding:48px 16px;font:15px Inter,system-ui,sans-serif;color:#555">Güncel Vergiler yükleniyor…</div></div>
 <script>${js}</script>
 `;
   fs.writeFileSync(path.join(out, "index.html"), html);

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   openGraph: { siteName: SITE.name, locale: SITE.locale, type: "website" },
   robots: { index: true, follow: true },
+  verification: { google: "ysqKbiaKs2Yl9i_LAwYTyYPI_vNpRwxQomw5lh5Zy34" },
 };
 export const viewport: Viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f8f9fc" }, { media: "(prefers-color-scheme: dark)", color: "#070c18" }],

@@ -46,7 +46,7 @@ export function CalendarView() {
   }
   return (
     <>
-      <PageHeader eyebrow="2027" title="Vergi takvimi" lead="Beyanname, ödeme ve taksit son günleri. Son gün resmî tatile veya hafta sonuna denk gelirse izleyen ilk iş gününe kayar (VUK md. 18)." crumbs={[{ href: "/vergi-takvimi", label: "Vergi takvimi" }]} />
+      <PageHeader eyebrow="2027" title="Vergi takvimi" lead="Beyanname, ödeme ve taksit son günleri. Son gün resmî tatile veya hafta sonuna denk gelirse izleyen ilk iş gününe kayar (VUK md. 18)." crumbs={[{ href: "/vergi-takvimi-2027", label: "Vergi takvimi" }]} />
       <div className="container grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-8">
           {[...byMonth.entries()].map(([m, items]) => (

@@ -17,7 +17,7 @@ const ITEMS: Item[] = [
   ...GUIDES.map((g) => ({ href: `/vergi-rehberi/${g.slug}`, title: `${g.title} rehberi`, sub: g.summary, kind: "rehber" as const })),
   { href: "/2027-vergi-artislari", title: "2027 vergi artışları ve tahminler", sub: "zam mtv harç pasaport 2027", kind: "sayfa" },
   { href: "/vergi-karsilastirma", title: "Yıllar arası vergi karşılaştırma", sub: "2024 2025 2026 2027 karşılaştır", kind: "sayfa" },
-  { href: "/vergi-takvimi", title: "Vergi takvimi", sub: "beyan ödeme tarih son gün", kind: "sayfa" },
+  { href: "/vergi-takvimi-2027", title: "Vergi takvimi", sub: "beyan ödeme tarih son gün", kind: "sayfa" },
 ];
 
 export function SearchBox({ size = "lg", autoFocus }: { size?: "lg" | "sm"; autoFocus?: boolean }) {

@@ -43,7 +43,8 @@ function route(path: string): { title: string; el: React.ReactNode } {
       return { title: "2027 Vergi Artışları ve Tahminler", el: <><PageHeader eyebrow="Tahmin merkezi" title="2027 vergi ve harç artışları" lead="Yeniden değerleme oranı %27,83 olarak ilan edildi. MTV, pasaport, ehliyet, IMEI harcı ve gelir vergisi dilimleri için üç senaryolu tahminler. Tahminler kesinleşmiş tutar değildir." crumbs={[{ href: "/2027-vergi-artislari", label: "2027 tahminleri" }]} /><div className="container py-10"><ForecastView params={params} /></div></> };
     case "vergi-karsilastirma":
       return { title: "Yıllara Göre Vergi Karşılaştırma", el: <><PageHeader title="Yıllara göre vergi karşılaştırma" lead="2024, 2025, 2026 ve 2027 (tahmin) tutarlarını yan yana görün." crumbs={[{ href: "/vergi-karsilastirma", label: "Karşılaştırma" }]} /><div className="container py-10"><CompareView params={params} /></div></> };
-    case "vergi-takvimi": return { title: "2027 Vergi Takvimi", el: <CalendarView /> };
+    case "vergi-takvimi":
+    case "vergi-takvimi-2027": return { title: "2027 Vergi Takvimi", el: <CalendarView /> };
     case "ekonomi-haberleri": return { title: "Ekonomi Haberleri", el: <NewsListView news={news} /> };
     case "haberler": {
       const n = news.find((x) => x.slug === b);

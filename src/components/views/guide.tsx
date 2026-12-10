@@ -32,7 +32,7 @@ export function GuideView({ guide, params, news }: { guide: TaxGuide; params: Pa
           </section>
           <section id="odeme" className="scroll-mt-24">
             <h2 className="mb-2 mt-10 text-xl font-semibold tracking-tight">Ödeme tarihleri</h2>
-            <p className="text-[15px] leading-7 text-foreground/90">{guide.payment} <Link href="/vergi-takvimi" className="text-accent underline">Vergi takvimine</Link> bakın.</p>
+            <p className="text-[15px] leading-7 text-foreground/90">{guide.payment} <Link href="/vergi-takvimi-2027" className="text-accent underline">Vergi takvimine</Link> bakın.</p>
           </section>
           <section id="dayanak" className="scroll-mt-24">
             <h2 className="mb-2 mt-10 text-xl font-semibold tracking-tight">Yasal dayanak</h2>

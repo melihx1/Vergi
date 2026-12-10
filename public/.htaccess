@@ -1,6 +1,9 @@
 # Güncel Vergiler – statik site (Apache / LiteSpeed / cPanel)
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+# SEO: yıl ekli URL'ye 301 yönlendirme (eski adres paylaşılmış olabilir)
+RedirectMatch 301 ^/vergi-takvimi/?$ /vergi-takvimi-2027/
+
 
 # Güvenlik başlıkları (sunucu tarafı yapılandırma yerine)
 <IfModule mod_headers.c>

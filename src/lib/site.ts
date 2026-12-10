@@ -12,5 +12,5 @@ export const NAV = [
   { href: "/guncel-vergi-oranlari", label: "Vergi oranları" },
   { href: "/2027-vergi-artislari", label: "2027 tahminleri" },
   { href: "/ekonomi-haberleri", label: "Haberler" },
-  { href: "/vergi-takvimi", label: "Vergi takvimi" },
+  { href: "/vergi-takvimi-2027", label: "Vergi takvimi" },
 ];

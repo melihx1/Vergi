@@ -8,7 +8,7 @@ import { Button, inputClass } from "./ui/primitives";
 //  2) Değilse ve tam sürüm çalışıyorsa /api/feedback kullanılır.
 //  3) Hiçbiri yoksa e-posta (mailto) bağlantısı gösterilir.
 const ENDPOINT = process.env.NEXT_PUBLIC_FEEDBACK_ENDPOINT || "";
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@melihcan.net";
 const HAS_SERVER = process.env.NEXT_PUBLIC_HAS_SERVER === "1";
 
 /** Sayfa bazlı geri bildirim formu. */

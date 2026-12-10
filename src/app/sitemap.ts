@@ -12,7 +12,7 @@ const u = (p: string) => (p === "" ? `${SITE.url}/` : slash ? `${SITE.url}${p}/`
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const fixed = ["", "/vergi-hesaplama", "/guncel-vergi-oranlari", "/2027-vergi-artislari", "/vergi-karsilastirma", "/vergi-takvimi", "/ekonomi-haberleri", "/hakkimizda", "/gizlilik-politikasi", "/kvkk", "/cerez-politikasi", "/yasal-uyari"];
+  const fixed = ["", "/vergi-hesaplama", "/guncel-vergi-oranlari", "/2027-vergi-artislari", "/vergi-karsilastirma", "/vergi-takvimi-2027", "/ekonomi-haberleri", "/hakkimizda", "/gizlilik-politikasi", "/kvkk", "/cerez-politikasi", "/yasal-uyari"];
   const news = await getPublishedNews();
   return [
     ...fixed.map((p) => ({ url: u(p), lastModified: now, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.8 })),

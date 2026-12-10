@@ -1,7 +1,7 @@
 import { SITE } from "@/lib/site";
 
 // Yasal/kurumsal sayfaların içerikleri. Hem Next sayfaları hem statik önizleme bunları kullanır.
-const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "{E-POSTA ADRESİ}";
+const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@melihcan.net";
 
 export type LegalDoc = { slug: string; path: string; title: string; crumbLabel: string; metaTitle: string; metaDescription: string; html: string };
 

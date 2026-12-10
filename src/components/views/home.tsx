@@ -174,7 +174,7 @@ export function HomeView({ params, news }: { params: ParamsMap; news: NewsArticl
               </li>
             ))}
           </ol>
-          <Link href="/vergi-takvimi" className="mt-8 flex items-center gap-4 rounded-lg border bg-surface p-5 transition hover:border-accent/40">
+          <Link href="/vergi-takvimi-2027" className="mt-8 flex items-center gap-4 rounded-lg border bg-surface p-5 transition hover:border-accent/40">
             <span className="grid h-11 w-11 place-items-center rounded-lg bg-primary text-primary-foreground"><CalendarDays className="h-5 w-5" /></span>
             <span><span className="block font-semibold">{FORECAST.targetYear} vergi takvimi</span><span className="text-sm text-muted-foreground">Beyan ve ödeme tarihlerini kaçırmayın</span></span>
             <ArrowRight className="ml-auto h-4 w-4 text-muted-foreground" />

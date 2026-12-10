@@ -49,7 +49,7 @@ export function Footer() {
             <li><Link className="hover:text-white" href="/2027-vergi-artislari">2027 tahminleri</Link></li>
             <li><Link className="hover:text-white" href="/vergi-karsilastirma">Karşılaştırma</Link></li>
             <li><Link className="hover:text-white" href="/ekonomi-haberleri">Ekonomi haberleri</Link></li>
-            <li><Link className="hover:text-white" href="/vergi-takvimi">Vergi takvimi</Link></li>
+            <li><Link className="hover:text-white" href="/vergi-takvimi-2027">Vergi takvimi</Link></li>
             <li><Link className="hover:text-white" href="/hesaplama-gecmisi">Hesaplama geçmişim</Link></li>
             <li><Link className="hover:text-white" href="/yasal-uyari">Yasal uyarı</Link></li>
           </ul>

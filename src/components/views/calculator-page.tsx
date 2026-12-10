@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 import { CalculatorWidget } from "../calculators";
 import type { ParamsMap } from "../calculators/shared";
 import { CalcIcon } from "../icons";
+import { AdSlot } from "../ads";
 import { Badge } from "../ui/primitives";
 import { Faq, JsonLd, PageHeader, Prose } from "./common";
 
@@ -35,6 +36,7 @@ export function CalculatorPageView({ meta, params }: { meta: CalculatorMeta; par
       </PageHeader>
       <div className="container py-8">
         <CalculatorWidget slug={meta.slug} params={params} />
+        <AdSlot name="icerik" className="mt-10" />
         <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article>
             <Prose html={meta.body} />
@@ -65,6 +67,7 @@ export function CalculatorPageView({ meta, params }: { meta: CalculatorMeta; par
                 ))}
               </ul>
             </div>
+            <AdSlot name="alt" />
           </aside>
         </div>
       </div>

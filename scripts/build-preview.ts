@@ -22,7 +22,18 @@ execSync(`npx tailwindcss -c tailwind.config.ts -i src/app/globals.css -o ${out}
       "next/navigation": path.join(root, "preview/shims/next-navigation.ts"),
       "@": path.join(root, "src"),
     },
-    define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_SITE_URL": "undefined" },
+    define: {
+      "process.env.NODE_ENV": '"production"',
+      "process.env.NEXT_PUBLIC_SITE_URL": "undefined",
+      "process.env.NEXT_PUBLIC_ADSENSE_CLIENT": "undefined",
+      "process.env.NEXT_PUBLIC_ADSENSE_SLOT_ICERIK": "undefined",
+      "process.env.NEXT_PUBLIC_ADSENSE_SLOT_LISTE": "undefined",
+      "process.env.NEXT_PUBLIC_ADSENSE_SLOT_ALT": "undefined",
+      "process.env.NEXT_PUBLIC_CONTACT_EMAIL": "undefined",
+      "process.env.NEXT_PUBLIC_FEEDBACK_ENDPOINT": "undefined",
+      "process.env.NEXT_PUBLIC_HAS_SERVER": "undefined",
+      "process.env.STATIC_EXPORT": "undefined",
+    },
     legalComments: "none",
   });
   const js = r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");

@@ -6,6 +6,7 @@ import { NEWS_CATEGORIES, type NewsArticle } from "@/lib/news";
 import { SITE } from "@/lib/site";
 import { fmtDate } from "@/lib/utils";
 import { CalcIcon } from "../icons";
+import { AdSlot } from "../ads";
 import { Badge, Notice } from "../ui/primitives";
 import { JsonLd, PageHeader, Prose } from "./common";
 import { NewsCard } from "./news-card";
@@ -96,6 +97,7 @@ export function NewsListView({ news, category }: { news: NewsArticle[]; category
         </div>
       </PageHeader>
       <div className="container py-10">
+        <AdSlot name="liste" className="mb-8" />
         {list.length ? <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{list.map((a, i) => <NewsCard key={a.slug} a={a} featured={i === 0} />)}</div> : <p className="text-muted-foreground">Bu kategoride henüz haber yok.</p>}
       </div>
     </>
@@ -117,6 +119,7 @@ export function NewsArticleView({ a, related }: { a: NewsArticle; related: NewsA
       <div className="container grid gap-10 py-10 lg:grid-cols-[minmax(0,720px)_1fr]">
         <article>
           <Prose html={a.bodyHtml} className="text-[16px] leading-8" />
+          <AdSlot name="icerik" className="mt-10" />
           <section className="mt-10 rounded-lg border bg-muted/30 p-5">
             <h2 className="text-sm font-semibold">Kaynaklar</h2>
             <ul className="mt-3 space-y-2 text-sm">
@@ -169,5 +172,14 @@ export function NotFoundView() {
         <Link href="/" className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Ana sayfaya dön</Link>
       </div>
     </div>
+  );
+}
+
+export function LegalDocView({ title, path, crumbLabel, html }: { title: string; path: string; crumbLabel: string; html: string }) {
+  return (
+    <>
+      <PageHeader title={title} crumbs={[{ href: path, label: crumbLabel }]} />
+      <div className="container py-10"><Prose className="max-w-3xl" html={html} /></div>
+    </>
   );
 }

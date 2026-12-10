@@ -3,6 +3,15 @@ import { Logo } from "./logo";
 import { CALCULATORS } from "@/lib/registry";
 import { GUIDES } from "@/data/content/guides";
 import { SITE } from "@/lib/site";
+import { VisitorCounter } from "../visitor-counter";
+
+const LEGAL = [
+  ["/hakkimizda", "Hakkımızda"],
+  ["/gizlilik-politikasi", "Gizlilik Politikası"],
+  ["/kvkk", "KVKK"],
+  ["/cerez-politikasi", "Çerez Politikası"],
+  ["/yasal-uyari", "Yasal Uyarı"],
+];
 
 export function Footer() {
   return (
@@ -47,9 +56,16 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır.</span>
-          <span>Veriler son olarak 10 Aralık 2026'da kontrol edildi.</span>
+        <div className="container py-5">
+          <nav aria-label="Yasal" className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            {LEGAL.map(([href, label]) => (
+              <Link key={href} href={href} className="text-white/60 hover:text-white">{label}</Link>
+            ))}
+          </nav>
+          <div className="mt-4 flex flex-col gap-2 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır.</span>
+            <VisitorCounter />
+          </div>
         </div>
       </div>
     </footer>

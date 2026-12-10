@@ -7,7 +7,8 @@ import { CalculatorPageView } from "@/components/views/calculator-page";
 import { GuideView } from "@/components/views/guide";
 import { RatesOverview } from "@/components/views/rates";
 import { CompareView, ForecastView } from "@/components/views/forecast";
-import { CalculatorsHubView, CalendarView, LegalView, NewsArticleView, NewsListView, NotFoundView } from "@/components/views/pages";
+import { CalculatorsHubView, CalendarView, LegalDocView, LegalView, NewsArticleView, NewsListView, NotFoundView } from "@/components/views/pages";
+import { LEGAL_DOCS } from "@/data/legal";
 import { HistoryView } from "@/components/views/history";
 import { PageHeader } from "@/components/views/common";
 import { calcBySlug } from "@/lib/registry";
@@ -51,6 +52,10 @@ function route(path: string): { title: string; el: React.ReactNode } {
     }
     case "hesaplama-gecmisi": return { title: "Hesaplama Geçmişim", el: <HistoryView /> };
     case "yasal-uyari": return { title: "Yasal Uyarı", el: <LegalView /> };
+    case "hakkimizda": { const d = LEGAL_DOCS.hakkimizda; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
+    case "gizlilik-politikasi": { const d = LEGAL_DOCS.gizlilik; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
+    case "cerez-politikasi": { const d = LEGAL_DOCS.cerez; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
+    case "kvkk": { const d = LEGAL_DOCS.kvkk; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
   }
   return { title: "Sayfa bulunamadı", el: <NotFoundView /> };
 }

@@ -82,7 +82,7 @@ export function HomeView({ params, news }: { params: ParamsMap; news: NewsArticl
       </section>
 
       {/* 2.5 Piyasa şeridi: döviz / altın / faiz */}
-      <section className="container -mt-6 sm:-mt-8">
+      <section className="container py-6">
         <MarketWidget />
       </section>
 

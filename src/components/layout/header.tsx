@@ -94,8 +94,8 @@ export function Header() {
         </div>
       </div>
       {mobile && (
-        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t bg-background lg:hidden">
-          <nav aria-label="Mobil menü" className="container space-y-1 py-4">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t bg-background lg:hidden">
+          <nav aria-label="Mobil menü" className="container space-y-1 pt-4 pb-[calc(env(safe-area-inset-bottom)+6rem)]">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="block rounded-md px-3 py-2.5 text-[15px] font-medium hover:bg-muted">
                 {n.label}

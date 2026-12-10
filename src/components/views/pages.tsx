@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { CALCULATORS, CATEGORY_LABEL, type CalcCategory } from "@/lib/registry";
 import { CALENDAR_2027 } from "@/data/content/calendar";
-import { NEWS_CATEGORIES, type NewsArticle } from "@/lib/news";
+import { NEWS_CATEGORIES, suggestInternalLinks, type NewsArticle } from "@/lib/news";
 import { SITE } from "@/lib/site";
 import { fmtDate } from "@/lib/utils";
 import { CalcIcon } from "../icons";
@@ -119,6 +119,22 @@ export function NewsArticleView({ a, related }: { a: NewsArticle; related: NewsA
       <div className="container grid gap-10 py-10 lg:grid-cols-[minmax(0,720px)_1fr]">
         <article>
           <Prose html={a.bodyHtml} className="text-[16px] leading-8" />
+          {(() => {
+            const links = suggestInternalLinks(`${a.title} ${a.summary} ${a.bodyHtml}`, 4);
+            if (!links.length) return null;
+            return (
+              <section className="mt-10 rounded-lg border border-accent/20 bg-accent/5 p-5">
+                <h2 className="text-sm font-semibold">İlgili hesaplama araçları</h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {links.map((l) => (
+                    <Link key={l.href} href={l.href} className="inline-flex items-center gap-1 rounded-full border bg-surface px-3 py-1.5 text-sm font-medium transition hover:border-accent hover:text-accent">
+                      {l.anchor} <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            );
+          })()}
           <AdSlot name="icerik" className="mt-10" />
           <section className="mt-10 rounded-lg border bg-muted/30 p-5">
             <h2 className="text-sm font-semibold">Kaynaklar</h2>

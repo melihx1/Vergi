@@ -34,6 +34,14 @@ export const INTERNAL_LINK_RULES: { pattern: RegExp; href: string; anchor: strin
   { pattern: /kurumlar vergisi/i, href: "/kurumlar-vergisi-hesaplama-2027", anchor: "kurumlar vergisi hesaplama" },
   { pattern: /yeniden değerleme|2027.*(zam|artış)/i, href: "/2027-vergi-artislari", anchor: "2027 vergi artışları" },
   { pattern: /enflasyon|TÜFE|ÜFE/i, href: "/2027-vergi-artislari", anchor: "2027 tahmin merkezi" },
+  { pattern: /damga vergisi/i, href: "/damga-vergisi-hesaplama-2027", anchor: "damga vergisi hesaplama" },
+  { pattern: /\bÖTV\b|özel tüketim/i, href: "/otv-hesaplama-2027", anchor: "ÖTV hesaplama" },
+  { pattern: /\bÖİV\b|özel iletişim/i, href: "/ozel-iletisim-vergisi-hesaplama-2027", anchor: "ÖİV hesaplama" },
+  { pattern: /veraset|miras|intikal/i, href: "/veraset-intikal-vergisi-hesaplama-2027", anchor: "veraset ve intikal vergisi" },
+  { pattern: /serbest meslek|makbuz|SMM/i, href: "/serbest-meslek-vergisi-hesaplama-2027", anchor: "serbest meslek vergisi" },
+  { pattern: /değer artış|gayrimenkul satış kazanc/i, href: "/deger-artis-kazanci-hesaplama-2027", anchor: "değer artış kazancı" },
+  { pattern: /işveren maliyet|istihdam maliyet/i, href: "/isveren-maliyeti-hesaplama-2027", anchor: "işveren maliyeti hesaplama" },
+  { pattern: /beyanname|vergi takvim|son ödeme/i, href: "/vergi-takvimi-2027", anchor: "vergi takvimi 2027" },
 ];
 
 export function suggestInternalLinks(text: string, max = 5) {

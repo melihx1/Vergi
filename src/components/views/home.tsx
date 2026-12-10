@@ -11,6 +11,7 @@ import { SearchBox } from "../layout/search";
 import type { ParamsMap } from "../calculators/shared";
 import { StatusBadge } from "../ui/primitives";
 import { Faq, SectionTitle } from "./common";
+import { MarketWidget } from "../market-widget";
 import { ForecastCardView } from "./forecast-card";
 import { NewsCard } from "./news-card";
 
@@ -78,6 +79,11 @@ export function HomeView({ params, news }: { params: ParamsMap; news: NewsArticl
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 2.5 Piyasa şeridi: döviz / altın / faiz */}
+      <section className="container -mt-6 sm:-mt-8">
+        <MarketWidget />
       </section>
 
       {/* 3. En çok kullanılan araçlar */}

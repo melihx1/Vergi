@@ -7,6 +7,14 @@ export const SITE = {
   locale: "tr_TR",
 };
 
+// TCMB politika faizi canlı/anahtarsız bir API'den güvenilir alınamadığı için
+// tarihli referans değer olarak tutulur ve ekranda "itibarıyla" etiketiyle gösterilir.
+// Değiştiğinde buradaki iki alanı güncelleyin.
+export const MARKET = {
+  tcmbPolicyRate: 39.5, // % — TCMB bir hafta vadeli repo
+  tcmbAsOf: "2026-12-10",
+};
+
 export const NAV = [
   { href: "/vergi-hesaplama", label: "Hesaplama araçları" },
   { href: "/guncel-vergi-oranlari", label: "Vergi oranları" },

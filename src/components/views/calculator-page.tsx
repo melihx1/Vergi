@@ -23,6 +23,19 @@ export function CalculatorPageView({ meta, params }: { meta: CalculatorMeta; par
           offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
         }}
       />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org", "@type": "HowTo", inLanguage: "tr-TR",
+          name: `${meta.name} nasıl yapılır?`,
+          description: `${meta.name} aracıyla birkaç adımda sonuç alın.`,
+          totalTime: "PT1M",
+          step: [
+            { "@type": "HowToStep", position: 1, name: "Bilgileri girin", text: `${meta.name} aracına ilgili tutar ve bilgileri girin.`, url: `${SITE.url}/${meta.slug}#arac` },
+            { "@type": "HowToStep", position: 2, name: "Hesaplayın", text: "Değerler girildiğinde sonuç anında, otomatik hesaplanır.", url: `${SITE.url}/${meta.slug}#arac` },
+            { "@type": "HowToStep", position: 3, name: "Dökümü inceleyin", text: "Vergi, kesinti ve net tutar dökümünü ekranda görün.", url: `${SITE.url}/${meta.slug}#arac` },
+          ],
+        }}
+      />
       <PageHeader
         crumbs={[{ href: "/vergi-hesaplama", label: "Hesaplama araçları" }, { href: `/${meta.slug}`, label: meta.name }]}
         title={meta.seoTitle.split(" – ")[0]}
@@ -35,7 +48,7 @@ export function CalculatorPageView({ meta, params }: { meta: CalculatorMeta; par
         </div>
       </PageHeader>
       <div className="container py-8">
-        <CalculatorWidget slug={meta.slug} params={params} />
+        <div id="arac"><CalculatorWidget slug={meta.slug} params={params} /></div>
         <AdSlot name="icerik" className="mt-10" />
         <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article>

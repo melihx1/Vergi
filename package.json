@@ -11,6 +11,7 @@
     "test": "vitest run",
     "db:push": "prisma db push",
     "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
+    "build:static": "node scripts/build-static.mjs",
     "news:index": "node scripts/news-index.mjs",
     "preview:build": "tsx scripts/build-preview.ts"
   },

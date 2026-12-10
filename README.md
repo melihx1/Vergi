@@ -18,6 +18,8 @@ npm run db:seed             # vergi verileri, tahminler, haberler, yönetici
 npm run dev                 # http://localhost:3000
 ```
 
+**Dağıtım:** Site paylaşımlı hostinge (guncelvergiler.com) statik olarak kurulur; her push'ta GitHub Actions `out/` klasörünü FTP ile yükler. Statik sürümde `/admin` ve `/api/*` çalışmaz (bkz. [docs/canliya-alma.md](docs/canliya-alma.md)).
+
 Ayrıntılar: [docs/kurulum.md](docs/kurulum.md) · Canlıya alma: [docs/canliya-alma.md](docs/canliya-alma.md) · Günlük haberler: [docs/zamanlanmis-gorevler.md](docs/zamanlanmis-gorevler.md)
 
 ## Komutlar
@@ -29,6 +31,7 @@ Ayrıntılar: [docs/kurulum.md](docs/kurulum.md) · Canlıya alma: [docs/canliya
 | `npm test` | Hesaplama modülü testleri (sınır değerler, yıllar, yuvarlama, istisnalar) |
 | `npm run typecheck` | TypeScript kontrolü |
 | `npm run db:push` / `npm run db:seed` | Şema ve tohum verisi |
+| `npm run build:static` | Paylaşımlı hosting için statik site (`out/`, FTP ile yüklenir) |
 | `npm run news:index` | `content/news/*.json` dosyalarından haber indeksini üretir |
 | `npm run preview:build` | Tek dosyalık statik önizleme (`dist-preview/index.html`) |
 

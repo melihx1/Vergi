@@ -1,24 +1,45 @@
-# Canlıya alma
+# Canlıya alma — paylaşımlı hosting (guncelvergiler.com, FTP)
 
-## Seçenek A – Vercel + yönetilen PostgreSQL (önerilen)
-1. Neon / Supabase / Railway üzerinde PostgreSQL oluşturun, bağlantı dizesini alın.
-2. Depoyu Vercel'e bağlayın. Ortam değişkenleri: `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `NEWS_API_TOKEN`, `DATA_API_TOKEN`, `NEWS_AUTO_PUBLISH`.
-3. Derleme komutu `npm run build` (Prisma istemcisini de üretir).
-4. İlk dağıtımdan sonra yerelden bir kez: `DATABASE_URL=... npx prisma db push && DATABASE_URL=... ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run db:seed`
-5. Alan adını bağlayın, `NEXT_PUBLIC_SITE_URL` değerini güncelleyin, Google Search Console'a `/sitemap.xml` gönderin.
+Site **statik** olarak derlenir (sunucu/veritabanı gerekmez) ve FTP ile hosting'e yüklenir. Her araç kendi gerçek adresiyle ayrı HTML olur; SEO korunur.
 
-> Rate limit bellekte tutulur; birden çok sunucu örneğinde örnek başına uygulanır. Yüksek trafikte Redis/Upstash tabanlı sınırlayıcıyla değiştirin (`src/server/rate-limit.ts`).
+## Statik sürümde çalışmayanlar
+Paylaşımlı hostingde sunucu olmadığı için şunlar **devre dışıdır**: yönetim paneli (`/admin`), haber/geri bildirim/veri API'leri (`/api/*`) ve canlı veritabanı. İçerik, repodaki JSON dosyalarından gelir. Kodu silinmedi; ileride Node.js + PostgreSQL destekli bir sunucuya geçilirse `npm run build && npm start` ile tam sürüm açılır.
 
-## Seçenek B – Kendi sunucunuz (Node + PostgreSQL)
+## Otomatik yayın (önerilen) — GitHub Actions ile FTP
+`.github/workflows/deploy.yml` her push'ta statik siteyi derleyip FTP ile yükler. Kurulum (GitHub → Settings → Secrets and variables → Actions):
+
+**Secrets:**
+- `FTP_SERVER` — ör. `ftp.guncelvergiler.com`
+- `FTP_USERNAME` — FTP kullanıcı adı
+- `FTP_PASSWORD` — FTP şifresi
+
+**Variables (isteğe bağlı):**
+- `SITE_URL` — varsayılan `https://guncelvergiler.com`
+- `CONTACT_EMAIL` — geri bildirim e-posta adresi (form servisi yoksa “e-posta ile bildir” bağlantısı için)
+- `FTP_SERVER_DIR` — dosyaların yükleneceği klasör. Varsayılan `public_html/`. Dosyalar yanlış yere giderse `./` yapın.
+- `FEEDBACK_ENDPOINT` — Formspree gibi bir form servisi URL'si (isteğe bağlı; yoksa e-posta bağlantısı kullanılır)
+
+Ayarları girdikten sonra `Actions` sekmesinden iş akışını `Run workflow` ile elle de çalıştırabilirsiniz.
+
+## Elle yayın (Actions kullanmadan)
+```bash
+npm ci
+NEXT_PUBLIC_SITE_URL=https://guncelvergiler.com npm run build:static
+# out/ klasörünün içeriğini FTP ile public_html'e yükleyin (.htaccess dahil)
+```
+`out/.htaccess` güvenlik başlıklarını, dizin indeksini ve 404 sayfasını ayarlar.
+
+## Kontrol listesi
+- [ ] Secrets girildi, bir kez `Run workflow` çalıştırıldı, site açıldı
+- [ ] `https://guncelvergiler.com/maas-hesaplama/` ve `/sitemap.xml` doğru görünüyor
+- [ ] Google Search Console'a `https://guncelvergiler.com/sitemap.xml` gönderildi
+- [ ] “Doğrulama bekliyor” etiketli veriler resmî kaynakla kontrol edildi (bkz. README)
+
+## Alternatif — tam sürüm (Node.js + PostgreSQL)
+Hosting Node.js ve PostgreSQL destekliyorsa (panel, API ve veritabanı dahil tam sürüm):
 ```bash
 npm ci && npm run build
 npx prisma db push && npm run db:seed
-NODE_ENV=production npm start   # 3000 portu; önüne Nginx/Caddy ile HTTPS koyun
+NODE_ENV=production npm start   # 3000 portu; önüne Nginx/Caddy ile HTTPS
 ```
-`pm2` veya systemd ile süreç yönetimi önerilir. Yönetici çerezi üretimde yalnızca HTTPS üzerinden gönderilir.
-
-## Kontrol listesi
-- [ ] `GET /api/health` → `{"ok":true,"database":"ok"}`
-- [ ] `/robots.txt`, `/sitemap.xml` doğru alan adını gösteriyor
-- [ ] Panelden “Doğrulama bekliyor” verileri resmî kaynakla kontrol edildi
-- [ ] `NEWS_API_TOKEN` Claude Code ortamına ağ gizli anahtarı olarak eklendi ve site alan adı ağ izin listesinde
+Gerekli ortam değişkenleri `.env.example` içinde. Bu modda `/admin` ve `/api/*` çalışır.

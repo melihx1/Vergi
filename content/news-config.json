@@ -1,6 +1,6 @@
 {
-  "_aciklama": "Claude Code zamanlanmış haber görevlerinin yayın ayarı. siteUrl boşsa haberler depoya (content/news) yazılır ve branch dalına gönderilir. Site canlıya alınınca siteUrl doldurulur; görev POST /api/news kullanır.",
-  "siteUrl": "",
+  "_aciklama": "Günlük haber zamanlanmış görevlerinin ayarı. Site statik olduğundan haberler content/news/*.json dosyalarına yazılır ve dala push edilir; GitHub Actions statik siteyi derleyip FTP ile hosting'e yükler.",
+  "mode": "static-repo",
   "branch": "claude/inspiring-planck-rz3dvx",
   "previewArtifactUrl": "https://claude.ai/artifact/KmULwyk8p9KNA54mhSzGSJ"
 }

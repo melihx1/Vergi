@@ -3,7 +3,6 @@ import { GuideView } from "@/components/views/guide";
 import { GUIDES, guideBySlug } from "@/data/content/guides";
 import { buildMeta } from "@/lib/seo/meta";
 import { getParamsMap, getPublishedNews } from "@/server/repo";
-export const revalidate = 600;
 export const dynamicParams = false;
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

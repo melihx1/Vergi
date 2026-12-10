@@ -5,7 +5,6 @@ import { CALCULATORS, calcBySlug } from "@/lib/registry";
 import { buildMeta } from "@/lib/seo/meta";
 import { getParamsMap, getSeoOverride } from "@/server/repo";
 
-export const revalidate = 600;
 export const dynamicParams = false;
 export function generateStaticParams() {
   return CALCULATORS.map((c) => ({ slug: c.slug }));

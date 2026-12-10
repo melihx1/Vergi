@@ -16,7 +16,7 @@ Paylaşımlı hostingde sunucu olmadığı için şunlar **devre dışıdır**: 
 **Variables (isteğe bağlı):**
 - `SITE_URL` — varsayılan `https://guncelvergiler.com`
 - `CONTACT_EMAIL` — geri bildirim e-posta adresi (form servisi yoksa “e-posta ile bildir” bağlantısı için)
-- `FTP_SERVER_DIR` — dosyaların yükleneceği klasör. Varsayılan `public_html/`. Dosyalar yanlış yere giderse `./` yapın.
+- `FTP_SERVER_DIR` — dosyaların yükleneceği klasör. Varsayılan `public_html/guncelvergiler.com/` (FTP girişi ev dizinine düştüğü için). Farklıysa değiştirin.
 - `FEEDBACK_ENDPOINT` — Formspree gibi bir form servisi URL'si (isteğe bağlı; yoksa e-posta bağlantısı kullanılır)
 
 Ayarları girdikten sonra `Actions` sekmesinden iş akışını `Run workflow` ile elle de çalıştırabilirsiniz.

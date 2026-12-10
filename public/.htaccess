@@ -3,6 +3,26 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 # SEO: yıl ekli URL'ye 301 yönlendirme (eski adres paylaşılmış olabilir)
 RedirectMatch 301 ^/vergi-takvimi/?$ /vergi-takvimi-2027/
+# Hesaplama araçları: eski (yılsız) adresler -> 2027 ekli adres
+RedirectMatch 301 ^/maas-hesaplama/?$ /maas-hesaplama-2027/
+RedirectMatch 301 ^/gelir-vergisi-hesaplama/?$ /gelir-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/mtv-hesaplama/?$ /mtv-hesaplama-2027/
+RedirectMatch 301 ^/kdv-hesaplama/?$ /kdv-hesaplama-2027/
+RedirectMatch 301 ^/emlak-vergisi-hesaplama/?$ /emlak-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/kurumlar-vergisi-hesaplama/?$ /kurumlar-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/serbest-meslek-vergisi-hesaplama/?$ /serbest-meslek-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/kira-geliri-vergisi-hesaplama/?$ /kira-geliri-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/deger-artis-kazanci-hesaplama/?$ /deger-artis-kazanci-hesaplama-2027/
+RedirectMatch 301 ^/veraset-intikal-vergisi-hesaplama/?$ /veraset-intikal-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/damga-vergisi-hesaplama/?$ /damga-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/otv-hesaplama/?$ /otv-hesaplama-2027/
+RedirectMatch 301 ^/ozel-iletisim-vergisi-hesaplama/?$ /ozel-iletisim-vergisi-hesaplama-2027/
+RedirectMatch 301 ^/tapu-harci-hesaplama/?$ /tapu-harci-hesaplama-2027/
+RedirectMatch 301 ^/pasaport-harci-hesaplama/?$ /pasaport-harci-hesaplama-2027/
+RedirectMatch 301 ^/ehliyet-harci-hesaplama/?$ /ehliyet-harci-hesaplama-2027/
+RedirectMatch 301 ^/telefon-imei-kayit-harci/?$ /telefon-imei-kayit-harci-2027/
+RedirectMatch 301 ^/isveren-maliyeti-hesaplama/?$ /isveren-maliyeti-hesaplama-2027/
+RedirectMatch 301 ^/fatura-kdv-hesaplama/?$ /fatura-kdv-hesaplama-2027/
 
 
 # Güvenlik başlıkları (sunucu tarafı yapılandırma yerine)

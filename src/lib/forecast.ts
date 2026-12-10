@@ -108,16 +108,16 @@ export interface ForecastCard {
 export function forecastCards(base: YearParams = SEED_PARAMS[FORECAST.baseYear]): ForecastCard[] {
   const cards: ForecastCard[] = [];
   const mtvRow = base.mtv.cars[0]?.bands[0]?.amounts;
-  if (mtvRow) cards.push({ id: "mtv-1300", title: "MTV · 1.300 cm³ altı, 1-3 yaş", group: "harc", unit: "TL/yıl", current: mtvRow[0], href: "/mtv-hesaplama", note: "Taşıt değeri en düşük dilim" });
+  if (mtvRow) cards.push({ id: "mtv-1300", title: "MTV · 1.300 cm³ altı, 1-3 yaş", group: "harc", unit: "TL/yıl", current: mtvRow[0], href: "/mtv-hesaplama-2027", note: "Taşıt değeri en düşük dilim" });
   const mtv16 = base.mtv.cars[1]?.bands[0]?.amounts;
-  if (mtv16) cards.push({ id: "mtv-1600", title: "MTV · 1.301–1.600 cm³, 1-3 yaş", group: "harc", unit: "TL/yıl", current: mtv16[0], href: "/mtv-hesaplama" });
-  for (const ps of base.passport.value) cards.push({ id: `pasaport-${ps.label}`, title: `Pasaport harcı · ${ps.label}`, group: "harc", unit: "TL", current: ps.amount, href: "/pasaport-harci-hesaplama" });
-  for (const l of base.license.value) cards.push({ id: `ehliyet-${l.cls}`, title: `Sürücü belgesi harcı · ${l.label}`, group: "harc", unit: "TL", current: l.amount, href: "/ehliyet-harci-hesaplama" });
-  cards.push({ id: "imei", title: "Yurt dışı telefon kayıt (IMEI) harcı", group: "harc", unit: "TL", current: base.imei.value, href: "/telefon-imei-kayit-harci" });
+  if (mtv16) cards.push({ id: "mtv-1600", title: "MTV · 1.301–1.600 cm³, 1-3 yaş", group: "harc", unit: "TL/yıl", current: mtv16[0], href: "/mtv-hesaplama-2027" });
+  for (const ps of base.passport.value) cards.push({ id: `pasaport-${ps.label}`, title: `Pasaport harcı · ${ps.label}`, group: "harc", unit: "TL", current: ps.amount, href: "/pasaport-harci-hesaplama-2027" });
+  for (const l of base.license.value) cards.push({ id: `ehliyet-${l.cls}`, title: `Sürücü belgesi harcı · ${l.label}`, group: "harc", unit: "TL", current: l.amount, href: "/ehliyet-harci-hesaplama-2027" });
+  cards.push({ id: "imei", title: "Yurt dışı telefon kayıt (IMEI) harcı", group: "harc", unit: "TL", current: base.imei.value, href: "/telefon-imei-kayit-harci-2027" });
   cards.push({ id: "cikis", title: "Yurt dışı çıkış harcı", group: "harc", unit: "TL", current: base.exitFee.value, href: "/2027-vergi-artislari" });
-  cards.push({ id: "gv-1", title: "Gelir vergisi 1. dilim üst sınırı", group: "gelir-vergisi", unit: "TL", current: base.incomeTax.value.wage[0].upTo!, href: "/gelir-vergisi-hesaplama" });
-  cards.push({ id: "gv-2", title: "Gelir vergisi 2. dilim üst sınırı", group: "gelir-vergisi", unit: "TL", current: base.incomeTax.value.wage[1].upTo!, href: "/gelir-vergisi-hesaplama" });
-  cards.push({ id: "kira", title: "Konut kira geliri istisnası", group: "gelir-vergisi", unit: "TL", current: base.rent.value.residentialExemption, href: "/kira-geliri-vergisi-hesaplama" });
-  cards.push({ id: "asgari", title: "Brüt asgari ücret (varsayım)", group: "asgari-ucret", unit: "TL", current: base.payroll.value.minWageGross, href: "/maas-hesaplama" });
+  cards.push({ id: "gv-1", title: "Gelir vergisi 1. dilim üst sınırı", group: "gelir-vergisi", unit: "TL", current: base.incomeTax.value.wage[0].upTo!, href: "/gelir-vergisi-hesaplama-2027" });
+  cards.push({ id: "gv-2", title: "Gelir vergisi 2. dilim üst sınırı", group: "gelir-vergisi", unit: "TL", current: base.incomeTax.value.wage[1].upTo!, href: "/gelir-vergisi-hesaplama-2027" });
+  cards.push({ id: "kira", title: "Konut kira geliri istisnası", group: "gelir-vergisi", unit: "TL", current: base.rent.value.residentialExemption, href: "/kira-geliri-vergisi-hesaplama-2027" });
+  cards.push({ id: "asgari", title: "Brüt asgari ücret (varsayım)", group: "asgari-ucret", unit: "TL", current: base.payroll.value.minWageGross, href: "/maas-hesaplama-2027" });
   return cards;
 }

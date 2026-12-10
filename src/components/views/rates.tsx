@@ -69,7 +69,7 @@ export function RateWidgetView({ kind, params }: { kind: RateWidget; params: Par
     case "oiv":
       return <T head={["Yıl", "Genel ÖİV oranı", "Durum"]} rows={years.map((y) => [y, `%${pc(params[y].oiv.value.rate)}`, <StatusBadge key={y} status={params[y].oiv.status} />])} />;
     case "otv":
-      return <p className="text-sm text-muted-foreground">ÖTV listeleri ürün bazında çok sayıda oran ve maktu tutar içerdiğinden veri setine aşamalı olarak eklenmektedir. Oran bazlı hesaplama için <Link className="text-accent underline" href="/otv-hesaplama">ÖTV hesaplama</Link> aracını kullanabilirsiniz.</p>;
+      return <p className="text-sm text-muted-foreground">ÖTV listeleri ürün bazında çok sayıda oran ve maktu tutar içerdiğinden veri setine aşamalı olarak eklenmektedir. Oran bazlı hesaplama için <Link className="text-accent underline" href="/otv-hesaplama-2027">ÖTV hesaplama</Link> aracını kullanabilirsiniz.</p>;
     case "harc":
       return (
         <T

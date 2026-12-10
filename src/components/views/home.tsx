@@ -31,9 +31,9 @@ export function HomeView({ params, news }: { params: ParamsMap; news: NewsArticl
   const demo = calculateSalary(p, { monthlyGross: 100000 }).months[0];
   const updates = [
     { title: "2027 yeniden değerleme oranı %27,83", date: FORECAST.revaluationRate.source.date!, src: FORECAST.revaluationRate.source.title, href: "/2027-vergi-artislari" },
-    { title: `${p.year} gelir vergisi tarifesi`, date: p.incomeTax.source?.date ?? "", src: p.incomeTax.source?.title ?? "", href: "/gelir-vergisi-hesaplama" },
-    { title: `${p.year} MTV ve harçlarda %${(p.feeIncreaseRate.value * 100).toLocaleString("tr-TR")} artış`, date: p.feeIncreaseRate.source?.date ?? "", src: p.feeIncreaseRate.source?.title ?? "", href: "/mtv-hesaplama" },
-    { title: `${p.year} asgari ücret ve bordro parametreleri`, date: p.payroll.source?.date ?? "", src: p.payroll.source?.title ?? "", href: "/maas-hesaplama" },
+    { title: `${p.year} gelir vergisi tarifesi`, date: p.incomeTax.source?.date ?? "", src: p.incomeTax.source?.title ?? "", href: "/gelir-vergisi-hesaplama-2027" },
+    { title: `${p.year} MTV ve harçlarda %${(p.feeIncreaseRate.value * 100).toLocaleString("tr-TR")} artış`, date: p.feeIncreaseRate.source?.date ?? "", src: p.feeIncreaseRate.source?.title ?? "", href: "/mtv-hesaplama-2027" },
+    { title: `${p.year} asgari ücret ve bordro parametreleri`, date: p.payroll.source?.date ?? "", src: p.payroll.source?.title ?? "", href: "/maas-hesaplama-2027" },
   ];
   return (
     <>
@@ -121,9 +121,9 @@ export function HomeView({ params, news }: { params: ParamsMap; news: NewsArticl
               { t: "Kurumlar vergisi", v: `%${pc(p.corporate.value.standard)}`, s: `Finans sektörü %${pc(p.corporate.value.financial)} · asgari %${(p.corporate.value.minimumRate ?? 0) * 100}`, h: "/vergi-rehberi/kurumlar-vergisi", st: p.corporate.status },
               { t: "Emlak vergisi (konut)", v: fmtPermille(p.property.value.rates.konut.normal), s: `Büyükşehirde ${fmtPermille(p.property.value.rates.konut.metropolitan)}`, h: "/vergi-rehberi/emlak-vergisi", st: p.property.status },
               { t: "Damga vergisi (sözleşme)", v: fmtPermille(p.stamp.value.contractRate), s: `Kira sözleşmesi ${fmtPermille(p.stamp.value.leaseRate)}`, h: "/vergi-rehberi/damga-vergisi", st: p.stamp.status },
-              { t: "Tapu harcı", v: "%2 + %2", s: "Alıcı ve satıcı ayrı ayrı", h: "/tapu-harci-hesaplama", st: p.deed.status },
-              { t: "Kira geliri istisnası", v: fmtTL0(p.rent.value.residentialExemption), s: "Konut kira geliri", h: "/kira-geliri-vergisi-hesaplama", st: p.rent.status },
-              { t: "IMEI kayıt harcı", v: fmtTL0(p.imei.value), s: "Yurt dışından getirilen telefon", h: "/telefon-imei-kayit-harci", st: p.imei.status },
+              { t: "Tapu harcı", v: "%2 + %2", s: "Alıcı ve satıcı ayrı ayrı", h: "/tapu-harci-hesaplama-2027", st: p.deed.status },
+              { t: "Kira geliri istisnası", v: fmtTL0(p.rent.value.residentialExemption), s: "Konut kira geliri", h: "/kira-geliri-vergisi-hesaplama-2027", st: p.rent.status },
+              { t: "IMEI kayıt harcı", v: fmtTL0(p.imei.value), s: "Yurt dışından getirilen telefon", h: "/telefon-imei-kayit-harci-2027", st: p.imei.status },
             ].map((x) => (
               <Link key={x.t} href={x.h} className="rounded-lg border bg-background p-5 transition hover:border-accent/40">
                 <div className="flex items-start justify-between gap-2"><span className="text-sm text-muted-foreground">{x.t}</span><StatusBadge status={x.st} /></div>

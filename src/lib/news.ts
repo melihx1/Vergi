@@ -21,17 +21,17 @@ export const NEWS_CATEGORIES = [
 
 /** Haber metnine konuya uygun iç bağlantılar önerir (otomatik iç linkleme kuralları). */
 export const INTERNAL_LINK_RULES: { pattern: RegExp; href: string; anchor: string }[] = [
-  { pattern: /\bMTV\b|motorlu taşıtlar vergisi/i, href: "/mtv-hesaplama", anchor: "MTV hesaplama" },
-  { pattern: /gelir vergisi|vergi dilim/i, href: "/gelir-vergisi-hesaplama", anchor: "gelir vergisi hesaplama" },
-  { pattern: /asgari ücret|maaş|bordro/i, href: "/maas-hesaplama", anchor: "maaş hesaplama" },
-  { pattern: /pasaport/i, href: "/pasaport-harci-hesaplama", anchor: "pasaport harcı" },
-  { pattern: /ehliyet|sürücü belgesi/i, href: "/ehliyet-harci-hesaplama", anchor: "ehliyet harcı" },
-  { pattern: /IMEI|telefon kayıt/i, href: "/telefon-imei-kayit-harci", anchor: "IMEI kayıt harcı" },
-  { pattern: /\bKDV\b|katma değer/i, href: "/kdv-hesaplama", anchor: "KDV hesaplama" },
-  { pattern: /emlak vergisi/i, href: "/emlak-vergisi-hesaplama", anchor: "emlak vergisi hesaplama" },
-  { pattern: /tapu/i, href: "/tapu-harci-hesaplama", anchor: "tapu harcı hesaplama" },
-  { pattern: /kira geliri|kira istisna/i, href: "/kira-geliri-vergisi-hesaplama", anchor: "kira geliri vergisi" },
-  { pattern: /kurumlar vergisi/i, href: "/kurumlar-vergisi-hesaplama", anchor: "kurumlar vergisi hesaplama" },
+  { pattern: /\bMTV\b|motorlu taşıtlar vergisi/i, href: "/mtv-hesaplama-2027", anchor: "MTV hesaplama" },
+  { pattern: /gelir vergisi|vergi dilim/i, href: "/gelir-vergisi-hesaplama-2027", anchor: "gelir vergisi hesaplama" },
+  { pattern: /asgari ücret|maaş|bordro/i, href: "/maas-hesaplama-2027", anchor: "maaş hesaplama" },
+  { pattern: /pasaport/i, href: "/pasaport-harci-hesaplama-2027", anchor: "pasaport harcı" },
+  { pattern: /ehliyet|sürücü belgesi/i, href: "/ehliyet-harci-hesaplama-2027", anchor: "ehliyet harcı" },
+  { pattern: /IMEI|telefon kayıt/i, href: "/telefon-imei-kayit-harci-2027", anchor: "IMEI kayıt harcı" },
+  { pattern: /\bKDV\b|katma değer/i, href: "/kdv-hesaplama-2027", anchor: "KDV hesaplama" },
+  { pattern: /emlak vergisi/i, href: "/emlak-vergisi-hesaplama-2027", anchor: "emlak vergisi hesaplama" },
+  { pattern: /tapu/i, href: "/tapu-harci-hesaplama-2027", anchor: "tapu harcı hesaplama" },
+  { pattern: /kira geliri|kira istisna/i, href: "/kira-geliri-vergisi-hesaplama-2027", anchor: "kira geliri vergisi" },
+  { pattern: /kurumlar vergisi/i, href: "/kurumlar-vergisi-hesaplama-2027", anchor: "kurumlar vergisi hesaplama" },
   { pattern: /yeniden değerleme|2027.*(zam|artış)/i, href: "/2027-vergi-artislari", anchor: "2027 vergi artışları" },
   { pattern: /enflasyon|TÜFE|ÜFE/i, href: "/2027-vergi-artislari", anchor: "2027 tahmin merkezi" },
 ];

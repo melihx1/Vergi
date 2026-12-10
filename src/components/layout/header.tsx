@@ -85,7 +85,7 @@ export function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
-          <Link href="/maas-hesaplama" className="ml-1 hidden h-9 items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90 sm:inline-flex">
+          <Link href="/maas-hesaplama-2027" className="ml-1 hidden h-9 items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90 sm:inline-flex">
             Maaş hesapla
           </Link>
           <button className="grid h-9 w-9 place-items-center rounded-md hover:bg-muted lg:hidden" aria-label={mobile ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>

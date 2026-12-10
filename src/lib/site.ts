@@ -11,7 +11,7 @@ export const SITE = {
 // tarihli referans değer olarak tutulur ve ekranda "itibarıyla" etiketiyle gösterilir.
 // Değiştiğinde buradaki iki alanı güncelleyin.
 export const MARKET = {
-  tcmbPolicyRate: 39.5, // % — TCMB bir hafta vadeli repo
+  tcmbPolicyRate: 36.0, // % — TCMB bir hafta vadeli repo (10.12.2026 PPK: sabit)
   tcmbAsOf: "2026-12-10",
 };
 

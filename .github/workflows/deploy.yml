@@ -40,6 +40,10 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./out/
-          # FTP girişi /home/melihcan/ dizinine düştüğünden, guncelvergiler.com'un kök klasörü buradır.
-          # Farklıysa FTP_SERVER_DIR değişkeniyle değiştirin (sonu / ile bitmeli).
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/guncelvergiler.com/' }}
+          # FTP hesabı doğrudan sitenin kök dizinine bağlı; alt klasör açmadan oraya yükle.
+          # Gerekirse FTP_SERVER_DIR değişkeniyle değiştirin (sonu / ile bitmeli).
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          # Sunucuda üretilen sayaç verisini ve senkron durumunu silme.
+          exclude: |
+            **/counter-data.json
+            **/.ftp-deploy-sync-state.json

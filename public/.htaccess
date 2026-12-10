@@ -1,5 +1,4 @@
-# Güncel Vergiler – statik site (Apache / cPanel)
-Options -Indexes
+# Güncel Vergiler – statik site (Apache / LiteSpeed / cPanel)
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 

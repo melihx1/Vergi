@@ -54,6 +54,7 @@ function route(path: string): { title: string; el: React.ReactNode } {
     case "hesaplama-gecmisi": return { title: "Hesaplama Geçmişim", el: <HistoryView /> };
     case "yasal-uyari": return { title: "Yasal Uyarı", el: <LegalView /> };
     case "hakkimizda": { const d = LEGAL_DOCS.hakkimizda; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
+    case "iletisim": { const d = LEGAL_DOCS.iletisim; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
     case "gizlilik-politikasi": { const d = LEGAL_DOCS.gizlilik; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
     case "cerez-politikasi": { const d = LEGAL_DOCS.cerez; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }
     case "kvkk": { const d = LEGAL_DOCS.kvkk; return { title: d.metaTitle, el: <LegalDocView title={d.title} path={d.path} crumbLabel={d.crumbLabel} html={d.html} /> }; }

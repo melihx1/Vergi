@@ -5,20 +5,48 @@ const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@melihcan.net";
 
 export type LegalDoc = { slug: string; path: string; title: string; crumbLabel: string; metaTitle: string; metaDescription: string; html: string };
 
-export const LEGAL_DOCS: Record<"hakkimizda" | "gizlilik" | "cerez" | "kvkk", LegalDoc> = {
+export const LEGAL_DOCS: Record<"hakkimizda" | "iletisim" | "gizlilik" | "cerez" | "kvkk", LegalDoc> = {
   hakkimizda: {
     slug: "hakkimizda", path: "/hakkimizda", title: `${SITE.name} hakkında`, crumbLabel: "Hakkımızda",
-    metaTitle: "Hakkımızda", metaDescription: `${SITE.name} nedir, hangi kaynakları kullanır ve amacı nedir?`,
+    metaTitle: "Hakkımızda", metaDescription: `${SITE.name} kimdir, siteyi kim işletir, hangi resmî kaynakları kullanır?`,
     html: `
 <p><strong>${SITE.name}</strong>, Türkiye'de vergi ve ekonomiyi anlaşılır kılmak için kurulmuş bağımsız bir bilgi platformudur. Ücretsiz hesaplama araçları, güncel vergi oranları, gelecek yıla ilişkin tahminler ve kaynaklı ekonomi haberleri sunar.</p>
+<h2>Siteyi kim işletiyor?</h2>
+<p>${SITE.name}, <strong>Melihcan</strong> tarafından kurulan ve bağımsız olarak işletilen bir projedir. Herhangi bir resmî kuruma, siyasi oluşuma veya mali müşavirlik firmasına bağlı değildir. Amaç; vergi ve ekonomi bilgisini reklam yükü olmadan, sade ve kaynaklı biçimde herkese açmaktır. Görüş, hata bildirimi ve iş birliği için <a href="/iletisim">iletişim sayfamızı</a> kullanabilirsiniz.</p>
 <h2>Amacımız</h2>
 <p>Vatandaşların ve işletmelerin vergi yükümlülüklerini doğru, hızlı ve ücretsiz biçimde hesaplayabilmesini sağlamak; mevzuattaki değişiklikleri sade bir dille aktarmak.</p>
-<h2>Kaynaklarımız</h2>
-<p>Verilerimizi başta Gelir İdaresi Başkanlığı (GİB), Resmî Gazete, Hazine ve Maliye Bakanlığı, TÜİK ve TCMB olmak üzere resmî kaynaklardan derleriz. Resmî metinle doğrulanmamış veriler sitede "Doğrulama bekliyor", "Tahmin" veya "Eksik" etiketiyle açıkça gösterilir; eksik veride araç sonuç üretmez.</p>
+<h2>Hesaplamalar hangi kaynaklara dayanıyor?</h2>
+<p>Araçlardaki oran, tutar ve dilimler resmî birincil kaynaklara dayanır:</p>
+<ul>
+<li><strong>Gelir İdaresi Başkanlığı (GİB)</strong> — vergi tarifeleri, istisna ve had tutarları</li>
+<li><strong>Resmî Gazete</strong> — kanun, Cumhurbaşkanı kararı ve tebliğler (ör. yeniden değerleme oranı: VUK Genel Tebliği Sıra No: 599)</li>
+<li><strong>Hazine ve Maliye Bakanlığı</strong> — mali mevzuat</li>
+<li><strong>Çalışma ve Sosyal Güvenlik Bakanlığı (ÇSGB) / SGK</strong> — asgari ücret, prim oranları ve tavanlar</li>
+<li><strong>TÜİK</strong> — enflasyon (TÜFE/Yİ-ÜFE) verileri</li>
+<li><strong>TCMB</strong> — politika faizi ve para politikası</li>
+</ul>
+<p>Hesaplamalar <strong>2026 yılı resmî tarifelerine</strong> göre yapılır; 2027 değerleri, yeniden değerleme oranına dayalı ve "tahmin" olarak açıkça etiketlenen öngörülerdir. Resmî metinle doğrulanmamış veriler sitede "Doğrulama bekliyor", "Tahmin" veya "Eksik" etiketiyle gösterilir; eksik veride araç sonuç üretmez.</p>
+<p><em>Son güncelleme: Aralık 2026 (2026 tarifeleri esas alınmıştır).</em></p>
 <h2>Bağımsızlık ve sorumluluk</h2>
 <p>Sunulan sonuçlar bilgilendirme amaçlıdır; resmî vergi tahakkuku veya mali müşavirlik hizmeti yerine geçmez. Kesin işlemlerden önce resmî kaynaklardan veya bir mali müşavirden teyit almanızı öneririz.</p>
 <h2>İletişim</h2>
-<p>Görüş, düzeltme ve iş birliği için: <strong>${email}</strong></p>`,
+<p>Görüş, düzeltme ve iş birliği için: <strong>${email}</strong> — ayrıntılar için <a href="/iletisim">İletişim</a> sayfası.</p>`,
+  },
+  iletisim: {
+    slug: "iletisim", path: "/iletisim", title: "İletişim", crumbLabel: "İletişim",
+    metaTitle: "İletişim", metaDescription: `${SITE.name} ile iletişime geçin: görüş, hata bildirimi, düzeltme talebi ve iş birliği.`,
+    html: `
+<p><strong>${SITE.name}</strong>'e her türlü görüş, soru, hata bildirimi ve iş birliği talebinizi iletebilirsiniz. Gelen bildirimleri değerlendirir, doğrulanan düzeltmeleri en kısa sürede yayımlarız.</p>
+<h2>E-posta</h2>
+<p>Genel iletişim, düzeltme ve iş birliği: <strong>${email}</strong></p>
+<h2>Hangi konularda yazabilirsiniz?</h2>
+<ul>
+<li><strong>Hata / düzeltme:</strong> Bir hesaplama sonucu, oran veya tutar yanlış görünüyorsa; mümkünse resmî kaynağıyla birlikte bildirin.</li>
+<li><strong>Yeni araç veya içerik önerisi:</strong> Görmek istediğiniz hesaplama aracı veya rehber konusu.</li>
+<li><strong>İş birliği ve geri bildirim:</strong> Projeyle ilgili her türlü öneri.</li>
+</ul>
+<p>Not: ${SITE.name} bir mali müşavirlik veya danışmanlık hizmeti değildir; kişiye özel vergi/hukuk danışmanlığı veremeyiz. Kesin işlemler için Gelir İdaresi Başkanlığı'na veya bir mali müşavire başvurmanızı öneririz.</p>
+<p><em>Siteyi Melihcan işletmektedir. Platform hakkında ayrıntı için <a href="/hakkimizda">Hakkımızda</a> sayfasına bakabilirsiniz.</em></p>`,
   },
   gizlilik: {
     slug: "gizlilik-politikasi", path: "/gizlilik-politikasi", title: "Gizlilik Politikası", crumbLabel: "Gizlilik Politikası",

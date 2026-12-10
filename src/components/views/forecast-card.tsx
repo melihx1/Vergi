@@ -6,7 +6,7 @@ import { StatusBadge } from "../ui/primitives";
 
 const CONF: Record<string, string> = { dusuk: "Düşük güven", orta: "Orta güven", yuksek: "Yüksek güven" };
 
-export function ForecastCardView({ card, scenario = "orta", compact }: { card: FC; scenario?: Scenario; compact?: boolean }) {
+export function ForecastCardView({ card, scenario = "yuksek", compact }: { card: FC; scenario?: Scenario; compact?: boolean }) {
   const group = FORECAST.groups.find((g) => g.id === card.group)!;
   const rate = groupRate(card.group, scenario);
   const next = card.current * (1 + rate);

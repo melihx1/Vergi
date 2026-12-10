@@ -27,13 +27,13 @@
         "date": "2026-12-10"
       },
       {
-        "title": "Habertürk – Son dakika: Merkez Bankası faiz kararını açıkladı",
-        "url": "https://www.haberturk.com/ekonomi/son-dakika-tcmb-faiz-kararini-acikladi-3933902",
+        "title": "Anadolu Ajansı – Merkez Bankası politika faizini değiştirmedi",
+        "url": "https://www.aa.com.tr/tr/ekonomi/merkez-bankasi-politika-faizini-degistirmedi/4154348",
         "date": "2026-12-10"
       },
       {
-        "title": "TÜİK – Kasım 2026 TÜFE (Forbes Türkiye aktarımı)",
-        "url": "https://www.forbes.com.tr/ekonomi/kasim-ayi-enflasyonu-yuzde-1-11-yillik-enflasyon-yuzde-30-08-oldu",
+        "title": "TÜİK – Tüketici Fiyat Endeksi, Kasım 2026",
+        "url": "https://veriportali.tuik.gov.tr/tr/press/58299",
         "date": "2026-12-03"
       }
     ]
@@ -55,7 +55,7 @@
     "bodyHtml": "<p>Motorlu taşıtlar vergisi tutarları her yıl yeniden değerleme oranında artırılıyor; ancak Cumhurbaşkanı bu oranı düşürebiliyor. 2026'da yeniden değerleme oranı %25,49 iken MTV'ye %18,95 artış uygulandı. 2027 için ilan edilen oran ise %27,83.</p><h2>Senaryolar</h2><ul><li><strong>Düşük artış (%20,6):</strong> 2026'daki uygulamaya benzer şekilde oranın yaklaşık dörtte üçünün uygulanması.</li><li><strong>Orta artış (%24):</strong> Kısmi indirim.</li><li><strong>Yüksek artış (%27,83):</strong> Yeniden değerleme oranının tamamının uygulanması.</li></ul><h2>Örnek: 1.300 cm³ altı otomobil</h2><p>2026'da 1-3 yaşındaki ve taşıt değeri en düşük dilimde kalan 1.300 cm³ altı bir otomobilin yıllık MTV'si 5.750 TL. Bu tutar düşük senaryoda yaklaşık 6.934 TL'ye, orta senaryoda 7.130 TL'ye, yüksek senaryoda 7.350 TL'ye çıkabilir.</p><h2>Kendi aracınızı hesaplayın</h2><p><a href=\"/mtv-hesaplama\">MTV hesaplama</a> aracında aracınızın bilgilerini girerek 2026 tutarını ve 2027 için üç senaryolu tahmini görebilirsiniz. Diğer harç ve vergilerdeki olası değişimler <a href=\"/2027-vergi-artislari\">2027 vergi artışları</a> sayfasında yer alıyor.</p><p><em>Bu içerik bir tahmin analizidir; resmî tutar değildir.</em></p>",
     "sources": [
       {
-        "title": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599)",
+        "title": "Alomaliye – Vergi Usul Kanunu Genel Tebliği (Sıra No: 599)",
         "url": "https://www.alomaliye.com/?p=194666",
         "date": "2026-11-24"
       },
@@ -118,7 +118,7 @@
     "bodyHtml": "<p>Vergi Usul Kanunu Genel Tebliği (Sıra No: 599), 24 Kasım 2026 tarihli ve 33440 sayılı Resmî Gazete'de yayımlandı. Tebliğe göre 2026 yılı için yeniden değerleme oranı <strong>%27,83</strong> olarak belirlendi. Oran, TÜİK'in yurt içi üretici fiyat endeksinde (Yİ-ÜFE) ekim ayı itibarıyla bir önceki yılın aynı dönemine göre gerçekleşen ortalama artışı yansıtıyor.</p><h2>Hangi tutarlar etkilenecek?</h2><p>Yeniden değerleme oranı; pasaport ve sürücü belgesi harçları, yurt dışından getirilen telefonların kayıt harcı, motorlu taşıtlar vergisi, maktu damga vergisi tutarları ve vergi cezaları gibi kanunlarda TL olarak yazılan tutarların 2027'de ne kadar artacağını belirleyen temel ölçüttür. Gelir vergisi tarifesindeki dilim tutarları da bu oran dikkate alınarak güncellenir.</p><h2>Artış oranı kesin mi?</h2><p>Hayır. Cumhurbaşkanı, kanunların verdiği yetkiyle harç ve MTV gibi kalemlerde oranı düşürebiliyor. 2026 yılı için ilan edilen oran %25,49 olmasına karşın, MTV ve harçlarda %18,95 artış uygulanmıştı. Bu nedenle 2027 tutarları, Aralık sonunda yayımlanacak tebliğ ve kararlarla kesinleşecek.</p><h2>Tahminlerimiz</h2><p>Farklı artış senaryolarına göre pasaport, ehliyet, IMEI kayıt harcı ve MTV tahminlerini <a href=\"/2027-vergi-artislari\">2027 vergi artışları</a> sayfamızda karşılaştırabilirsiniz. Aracınızın mevcut vergisini <a href=\"/mtv-hesaplama\">MTV hesaplama</a> aracıyla, gelir vergisi dilimlerinin maaşınıza etkisini ise <a href=\"/maas-hesaplama\">maaş hesaplama</a> aracıyla görebilirsiniz.</p><p>Tebliğe göre %27,83 oranı, 2026 yılının son geçici vergi dönemi için de uygulanacak.</p>",
     "sources": [
       {
-        "title": "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599) – Resmî Gazete 33440",
+        "title": "Alomaliye – Vergi Usul Kanunu Genel Tebliği (Sıra No: 599, Resmî Gazete 33440)",
         "url": "https://www.alomaliye.com/?p=194666",
         "date": "2026-11-24"
       },

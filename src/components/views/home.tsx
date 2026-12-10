@@ -143,7 +143,7 @@ export function HomeView({ params, news }: { params: ParamsMap; news: NewsArticl
 
       {/* 5. 2027 tahminleri */}
       <section className="container py-16 sm:py-20">
-        <SectionTitle eyebrow="Tahmin merkezi" title={`${FORECAST.targetYear}'de vergiler ne kadar artacak?`} lead={`Yeniden değerleme oranı %${(FORECAST.revaluationRate.value * 100).toLocaleString("tr-TR")} olarak ilan edildi. Kesin tutarlar Aralık sonunda açıklanacak; aşağıdaki değerler orta senaryo tahminidir.`} action={{ href: "/2027-vergi-artislari", label: "Tüm tahminler ve senaryolar" }} />
+        <SectionTitle eyebrow="Tahmin merkezi" title={`${FORECAST.targetYear}'de vergiler ne kadar artacak?`} lead={`Yeniden değerleme oranı %${(FORECAST.revaluationRate.value * 100).toLocaleString("tr-TR")} olarak ilan edildi. Aşağıdaki değerler bu oranın tamamı uygulanırsa oluşacak tahmini üst sınırdır; kesin tutarlar Aralık sonunda açıklanır. Farklı senaryolar için tahmin sayfasına bakın.`} action={{ href: "/2027-vergi-artislari", label: "Tüm tahminler ve senaryolar" }} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{cards.map((c) => <ForecastCardView key={c.id} card={c} compact />)}</div>
       </section>
 

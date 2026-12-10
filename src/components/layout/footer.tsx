@@ -7,6 +7,7 @@ import { VisitorCounter } from "../visitor-counter";
 
 const LEGAL = [
   ["/hakkimizda", "Hakkımızda"],
+  ["/iletisim", "İletişim"],
   ["/gizlilik-politikasi", "Gizlilik Politikası"],
   ["/kvkk", "KVKK"],
   ["/cerez-politikasi", "Çerez Politikası"],

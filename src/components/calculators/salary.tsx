@@ -9,7 +9,7 @@ import { NumberInput } from "../ui/number-input";
 import { CalcLayout, Disclaimer, Empty, ResultHeader, YearSelect, resolveParams, useShareableState, type CalcProps } from "./shared";
 
 export function SalaryCalculator({ params, employerFocus }: CalcProps & { employerFocus?: boolean }) {
-  const [s, set] = useShareableState({ tutar: 100000 as number | null, yon: "brut", yil: String(FORECAST.baseYear), tesvik: employerFocus ? "genel" : "yok", kiyas: `${FORECAST.targetYear}-orta` });
+  const [s, set] = useShareableState({ tutar: 100000 as number | null, yon: "brut", yil: String(FORECAST.baseYear), tesvik: employerFocus ? "genel" : "yok", kiyas: `${FORECAST.targetYear}-yuksek` });
   const p = resolveParams(params, s.yil);
   const amount = s.tutar ?? 0;
   const gross = React.useMemo(() => (s.yon === "net" && amount > 0 ? grossFromNet(p, amount, 1, s.tesvik as EmployerIncentive) : amount), [p, amount, s.yon, s.tesvik]);

@@ -51,7 +51,7 @@ export function SeriesChart({ rows }: { rows: ReturnType<typeof buildSeries>["ro
 }
 
 export function ForecastView({ params }: { params: ParamsMap }) {
-  const [sc, setSc] = React.useState<Scenario>("orta");
+  const [sc, setSc] = React.useState<Scenario>("yuksek");
   const [item, setItem] = React.useState("mtv1300");
   const base = params[FORECAST.baseYear];
   const cards = forecastCards(base);
